@@ -11,6 +11,11 @@ If you need to contact me (Mark Weiman) for development or help, here are a few 
 # Building and Installing
 The easiest way to do so is to use the source package ~~here~~. Just extract it and run `makepkg` on the PKGBUILD.
 
+This will only build if you have both:
+
+1. php `>=7.0`
+2. libalpm `>=10.0` (from pacman `>=5.0`)
+
 If you want to build from git (using Arch Linux):
 
 ```
