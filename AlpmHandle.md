@@ -41,7 +41,7 @@ $handle_object2 = new AlpmHandle("/", "/var/lib/pacman");
 ```
 
 ### add_cachedir()
-* Parameters: One, cachedir (String)
+* Parameters: One, path (String)
 * Returns: NULL
 * Example:
 ```php
@@ -68,21 +68,21 @@ $handle_object->add_ignorepkg("linux");
 ```
 
 ### add_noextract()
-* Parameters: One, pkgname (String)
+* Parameters: One, path (String)
 * Returns: NULL
 * Example:
 ```php
 $handle_object = new AlpmHandle("/", "/var/lib/pacman");
-$handle_object->add_noextract("xz");
+$handle_object->add_noextract("/path/to/file/to/not/extract");
 ```
 
 ### add_noupgrade()
-* Parameters: One, pkgname (String)
+* Parameters: One, path (String)
 * Returns: NULL
 * Example:
 ```php
 $handle_object = new AlpmHandle("/", "/var/lib/pacman");
-$handle_object->add_noupgrade("pacman");
+$handle_object->add_noupgrade("/path/to/file/to/not/upgrade");
 ```
 
 ### get_arch()
