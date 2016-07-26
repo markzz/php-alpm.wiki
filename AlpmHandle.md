@@ -50,9 +50,41 @@ $handle_object->add_cachedir("/path/to/cachedir");
 ```
 
 ### add_ignoregrp()
+* Parameters: One, grpname (String)
+* Returns: NULL
+* Example:
+```php
+$handle_object = new AlpmHandle("/", "/var/lib/pacman");
+$handle_object->add_ignoregrp("gnome");
+```
+
 ### add_ignorepkg()
+* Parameters: One, pkgname (String)
+* Returns: NULL
+* Example:
+```php
+$handle_object = new AlpmHandle("/", "/var/lib/pacman");
+$handle_object->add_ignorepkg("linux");
+```
+
 ### add_noextract()
+* Parameters: One, pkgname (String)
+* Returns: NULL
+* Example:
+```php
+$handle_object = new AlpmHandle("/", "/var/lib/pacman");
+$handle_object->add_noextract("xz");
+```
+
 ### add_noupgrade()
+* Parameters: One, pkgname (String)
+* Returns: NULL
+* Example:
+```php
+$handle_object = new AlpmHandle("/", "/var/lib/pacman");
+$handle_object->add_noupgrade("pacman");
+```
+
 ### get_arch()
 ### get_cachedirs()
 ### get_checkspace()
