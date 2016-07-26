@@ -28,7 +28,11 @@ Functions in [`AlpmHandle`](https://github.com/markzz/php-alpm/wiki/Classes#alpm
 
 ## Functions
 ### __construct()
-* Parameters: Either rootpath (String) and dbpath (String) or None
+* Parameters: Two or None
+  * Two: rootpath (String) and dbpath (String)
+  * None
+    * Assumes "/" as rootpath and "/var/lib/pacman" as dbpath.
+* Notes: Must be a valid rootpath and dbpath or it will fail with exception `AlpmHandleException`
 * Returns: AlpmHandle object
 * Example:
 ```php
