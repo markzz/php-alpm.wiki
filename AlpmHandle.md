@@ -42,6 +42,7 @@ $handle_object2 = new AlpmHandle("/", "/var/lib/pacman");
 
 ### add_cachedir()
 * Parameters: One, path (String)
+* Notes: A cachedir is a directory on the system where packages downloaded are cached (like a backup).
 * Returns: NULL
 * Example:
 ```php
@@ -51,6 +52,7 @@ $handle_object->add_cachedir("/path/to/cachedir");
 
 ### add_ignoregrp()
 * Parameters: One, grpname (String)
+* Notes: An ignore group is a group of packages that will be ignored on an upgrade. Groups include base, gnome, and plasma.
 * Returns: NULL
 * Example:
 ```php
@@ -60,6 +62,7 @@ $handle_object->add_ignoregrp("gnome");
 
 ### add_ignorepkg()
 * Parameters: One, pkgname (String)
+* Notes: An ignore package is a package that will be ignored on an upgrade.
 * Returns: NULL
 * Example:
 ```php
