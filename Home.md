@@ -2,6 +2,8 @@ Welcome to the php-alpm wiki!
 
 This wiki is to keep together complete (hopefully) documentation on how to use this php extension. This extension allows you to examine a pacman package within PHP and will allow complete package management from PHP in the future.
 
+A little warning for those using this, in the 0.x series, there is no guarentee of backwards compatibility. Once it hits 1.x, this will be considered. For now, upgrade at your own risk.
+
 # Contact
 If you need to contact me (Mark Weiman) for development or help, here are a few places you can.
 * Email: contact@markzz.com
