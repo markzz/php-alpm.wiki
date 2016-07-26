@@ -23,7 +23,7 @@ $handle_object = new AlpmHandle("/", "/var/lib/pacman");
 $handle_object = new AlpmHandle();
 ```
 
-~~[More Information on AlpmHandle](#)~~
+[More Information on AlpmHandle](https://github.com/markzz/php-alpm/wiki/AlpmHandle)
 
 ## AlpmDb
 
