@@ -188,7 +188,21 @@ $noupgrades = $handle_object->get_noupgrades();
 ```
 
 ### get_syncdbs()
+* Parameters: None
+* Returns: Array of all syncdbs registered by [AlpmHandle::register_syncdb()](#register_syncdb) (Array of AlpmDb objects).
+* Example
+```php
+$handle_object = new AlpmHandle("/", "/var/lib/pacman");
+$handle_object->register_syncdb("core", (1 << 30));
+$handle_object->register_syncdb("extra", (1 << 30));
+$dbs = $handle_object->get_syncdbs();
+```
+
 ### init_transaction()
+* Parameters: None
+* Notes: Unimplemented
+* Returns: NULL
+
 ### load_pkg()
 ### register_syncdb()
 ### remove_cachedir()
