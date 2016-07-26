@@ -86,6 +86,14 @@ $handle_object->add_noupgrade("pacman");
 ```
 
 ### get_arch()
+* Parameters: None
+* Returns: Architecture set by `AlpmHandle::set_arch()` (String)
+* Example:
+```php
+$handle_object = new AlpmHandle("/", "/var/lib/pacman");
+echo $handle_object->get_arch(); /* echos the arch set */
+```
+
 ### get_cachedirs()
 ### get_checkspace()
 ### get_dbpath()
