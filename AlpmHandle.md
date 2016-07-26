@@ -109,7 +109,7 @@ echo $handle_object->get_arch(); /* echos the arch set (i686) */
 ```php
 $handle_object = new AlpmHandle("/", "/var/lib/pacman");
 $handle_object->add_cachedir("/var/cache/pacman/pkg");
-$cachedirs = $handle_object->get_cachdirs();
+$cachedirs = $handle_object->get_cachedirs();
 ```
 
 ### get_checkspace()
@@ -133,10 +133,50 @@ echo $handle_object->get_dbpath(); /* echos "/var/lib/pacman" */
 ```
 
 ### get_ignoregrps()
+* Parameters: None
+* Notes: An ignore group is a group of packages that will be ignored on an upgrade. Groups include base, gnome, and plasma.
+* Returns: A list of ignoregrps set (array containing Strings)
+* Example:
+```php
+$handle_object = new AlpmHandle("/", "/var/lib/pacman");
+$handle_object->add_ignoregrp("gnome");
+$ignoregrps = $handle_object->get_ignoregrps();
+```
+
 ### get_ignorepkgs()
+* Parameters: None
+* Notes: An ignore package is a package that will be ignored on an upgrade.
+* Returns: A list of ignorepkgs set (array containing Strings)
+* Example:
+```php
+$handle_object = new AlpmHandle("/", "/var/lib/pacman");
+$handle_object->add_ignorepkg("linux");
+$ignorepkgs = $handle_object->get_ignorepkgs();
+```
+
 ### get_localdb()
 ### get_noextracts()
+* Parameters: None
+* Notes: This is a list of files that will not be extracted from any package to the system on a package install/upgrade.
+* Returns: A list of cachedirs set (array containing Strings)
+* Example:
+```php
+$handle_object = new AlpmHandle("/", "/var/lib/pacman");
+$handle_object->add_noextract("/etc/noextract");
+$cachedirs = $handle_object->get_noextracts();
+```
+
 ### get_noupgrades()
+* Parameters: None
+* Notes: This is a list of files that will not be upgraded on a package upgrade.
+* Returns: A list of cachedirs set (array containing Strings)
+* Example:
+```php
+$handle_object = new AlpmHandle("/", "/var/lib/pacman");
+$handle_object->add_noupgrade("/etc/php/conf.d/php-alpm.ini");
+$cachedirs = $handle_object->get_noupgrades();
+```
+
 ### get_syncdbs()
 ### init_transaction()
 ### load_pkg()
