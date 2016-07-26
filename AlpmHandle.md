@@ -28,6 +28,14 @@ Functions in [`AlpmHandle`](https://github.com/markzz/php-alpm/wiki/Classes#alpm
 
 ## Functions
 ### __construct()
+* Parameters: Either rootpath (String) and dbpath (String) or None
+* Returns: AlpmHandle object
+* Example:
+```php
+$handle_object = new AlpmHandle();
+$handle_object2 = new AlpmHandle("/", "/var/lib/pacman");
+```
+
 ### add_cachedir()
 ### add_ignoregrp()
 ### add_ignorepkg()
