@@ -28,7 +28,7 @@ Functions in [`AlpmHandle`](https://github.com/markzz/php-alpm/wiki/Classes#alpm
 
 ## Functions
 ### __construct()
-### add_cachdir()
+### add_cachedir()
 ### add_ignoregrp()
 ### add_ignorepkg()
 ### add_noextract()
