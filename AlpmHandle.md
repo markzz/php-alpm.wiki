@@ -113,7 +113,25 @@ $cachedirs = $handle_object->get_cachdirs();
 ```
 
 ### get_checkspace()
+* Parameters: None
+* Notes: Gets the value of the setting that checks the disk space before a transaction.
+* Returns: Long (0 for False and 1 for True)
+* Example:
+```php
+$handle_object = new AlpmHandle("/", "/var/lib/pacman");
+$handle_object->set_checkspace(1);
+echo $handle_object->get_checkspace(); /* echos 1 */
+```
+
 ### get_dbpath()
+* Parameters: None
+* Returns: database path (String)
+* Example:
+```php
+$handle_object = new AlpmHandle("/", "/var/lib/pacman");
+echo $handle_object->get_dbpath(); /* echos "/var/lib/pacman" */
+```
+
 ### get_ignoregrps()
 ### get_ignorepkgs()
 ### get_localdb()
