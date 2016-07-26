@@ -155,6 +155,16 @@ $ignorepkgs = $handle_object->get_ignorepkgs();
 ```
 
 ### get_localdb()
+* Parameters: None
+* Notes: Gets localdb from `$dbpath/local`.
+* Returns AlpmDb object for local.
+* Example:
+```php
+$handle_object = new AlpmHandle("/", "/var/lib/pacman");
+$localdb = $handle_object->get_localdb();
+echo $localdb->get_name(); /* echos "local" */
+```
+
 ### get_noextracts()
 * Parameters: None
 * Notes: This is a list of files that will not be extracted from any package to the system on a package install/upgrade.
