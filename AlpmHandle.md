@@ -102,6 +102,16 @@ echo $handle_object->get_arch(); /* echos the arch set (i686) */
 ```
 
 ### get_cachedirs()
+* Parameters: None
+* Notes: A cachedir is a directory on the system where packages downloaded are cached (like a backup).
+* Returns: A list of cachedirs set (array containing Strings)
+* Example:
+```php
+$handle_object = new AlpmHandle("/", "/var/lib/pacman");
+$handle_object->add_cachedir("/var/cache/pacman/pkg");
+$cachedirs = $handle_object->get_cachdirs();
+```
+
 ### get_checkspace()
 ### get_dbpath()
 ### get_ignoregrps()
