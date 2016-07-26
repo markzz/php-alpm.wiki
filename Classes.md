@@ -1,5 +1,3 @@
-# Classes
-
 This extension allows use of four types from libalpm directly. They are `alpm_handle_t`, `alpm_db_t`, and `alpm_pkg_t`. These three are used in the four classes of `AlpmHandle`, `AlpmDb`, `AlpmPkg`, and `AlpmTransaction`. Each class handles one of the types from libalpm.
 
 | php-alpm Class    | libalpm Type Used |
