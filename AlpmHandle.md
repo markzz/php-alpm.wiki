@@ -163,7 +163,7 @@ $ignorepkgs = $handle_object->get_ignorepkgs();
 ```php
 $handle_object = new AlpmHandle("/", "/var/lib/pacman");
 $handle_object->add_noextract("/etc/noextract");
-$cachedirs = $handle_object->get_noextracts();
+$noextracts = $handle_object->get_noextracts();
 ```
 
 ### get_noupgrades()
@@ -174,7 +174,7 @@ $cachedirs = $handle_object->get_noextracts();
 ```php
 $handle_object = new AlpmHandle("/", "/var/lib/pacman");
 $handle_object->add_noupgrade("/etc/php/conf.d/php-alpm.ini");
-$cachedirs = $handle_object->get_noupgrades();
+$noupgrades = $handle_object->get_noupgrades();
 ```
 
 ### get_syncdbs()
