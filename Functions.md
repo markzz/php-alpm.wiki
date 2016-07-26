@@ -6,7 +6,7 @@ This extension provides two functions, `alpm_version()` and `php_alpm_version()`
 * Returns: Version of libalpm installed on the machine (String)
 * Example:
 ```php
-echo alpm_version(); /* echos "10.0.1" as of 2016-07-25 */
+echo alpm_version(); /* echos "10.0.1" as of 2016-07-25 on an up to date Arch Linux system */
 ```
 
 ## php_alpm_version()
