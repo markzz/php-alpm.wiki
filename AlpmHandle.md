@@ -97,7 +97,8 @@ $handle_object->add_noupgrade("/path/to/file/to/not/upgrade");
 * Example:
 ```php
 $handle_object = new AlpmHandle("/", "/var/lib/pacman");
-echo $handle_object->get_arch(); /* echos the arch set */
+$handle_object->set_arch("i686");
+echo $handle_object->get_arch(); /* echos the arch set (i686) */
 ```
 
 ### get_cachedirs()
