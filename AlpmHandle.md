@@ -1,4 +1,4 @@
-Functions in `AlpmHandle`:
+Functions in [`AlpmHandle`](https://github.com/markzz/php-alpm/wiki/Classes#alpmhandle):
 * [__construct()](#__construct)
 * [add_cachedir()](#add_cachedir)
 * [add_ignoregrp()](#add_ignoregrp)
