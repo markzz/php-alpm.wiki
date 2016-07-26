@@ -41,6 +41,14 @@ $handle_object2 = new AlpmHandle("/", "/var/lib/pacman");
 ```
 
 ### add_cachedir()
+* Parameters: One, cachedir (String)
+* Returns: NULL
+* Example:
+```php
+$handle_object = new AlpmHandle("/", "/var/lib/pacman");
+$handle_object->add_cachedir("/path/to/cachedir");
+```
+
 ### add_ignoregrp()
 ### add_ignorepkg()
 ### add_noextract()
