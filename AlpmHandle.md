@@ -72,6 +72,7 @@ $handle_object->add_ignorepkg("linux");
 
 ### add_noextract()
 * Parameters: One, path (String)
+* Notes: This is a list of files that will not be extracted from any package to the system on a package install/upgrade.
 * Returns: NULL
 * Example:
 ```php
@@ -81,6 +82,7 @@ $handle_object->add_noextract("/path/to/file/to/not/extract");
 
 ### add_noupgrade()
 * Parameters: One, path (String)
+* Notes: This is a list of files that will not be upgraded on a package upgrade.
 * Returns: NULL
 * Example:
 ```php
@@ -90,6 +92,7 @@ $handle_object->add_noupgrade("/path/to/file/to/not/upgrade");
 
 ### get_arch()
 * Parameters: None
+* Notes: Architectures like `x86_64` and `i686`.
 * Returns: Architecture set by `AlpmHandle::set_arch()` (String)
 * Example:
 ```php
