@@ -76,7 +76,7 @@ foreach ($db_list as $item) {
 }
 ```
 
-I know what you're thinking if you've actually read this far, what the heck is that `(1 << 30)` all about. libalpm expects a `alpm_siglevel_t` when registering a syncdb. libalpm defines this `enum` as:
+I know what you're thinking if you've actually read this far, what the heck is that `(1 << 30)` all about? libalpm expects a `alpm_siglevel_t` when registering a syncdb. libalpm defines this `enum` as:
 
 ```C
 /** PGP signature verification options */
