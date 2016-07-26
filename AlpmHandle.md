@@ -204,6 +204,14 @@ $dbs = $handle_object->get_syncdbs();
 * Returns: NULL
 
 ### load_pkg()
+* Parameters: One, filename (String)
+* Returns: AlpmPkg object for the package at given filename.
+* Example:
+```php
+$handle_object = new AlpmHandle("/", "/var/lib/pacman");
+$pkg = $handle_object->load_pkg("/path/to/pkg/pkg-1.0-1-x86_64.pkg.tar.xz");
+```
+
 ### register_syncdb()
 ### remove_cachedir()
 ### remove_ignoregrp()
