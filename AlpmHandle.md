@@ -158,7 +158,7 @@ $ignorepkgs = $handle_object->get_ignorepkgs();
 ### get_noextracts()
 * Parameters: None
 * Notes: This is a list of files that will not be extracted from any package to the system on a package install/upgrade.
-* Returns: A list of cachedirs set (array containing Strings)
+* Returns: A list of noextracts set (array containing Strings)
 * Example:
 ```php
 $handle_object = new AlpmHandle("/", "/var/lib/pacman");
@@ -169,7 +169,7 @@ $noextracts = $handle_object->get_noextracts();
 ### get_noupgrades()
 * Parameters: None
 * Notes: This is a list of files that will not be upgraded on a package upgrade.
-* Returns: A list of cachedirs set (array containing Strings)
+* Returns: A list of noupgrades set (array containing Strings)
 * Example:
 ```php
 $handle_object = new AlpmHandle("/", "/var/lib/pacman");
