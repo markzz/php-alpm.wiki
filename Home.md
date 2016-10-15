@@ -31,3 +31,6 @@ $ make
 
 # Contributing
 If you wish to contribute, just be sure to read the `CONTRIBUTING.md` file for guides to how the code should be formatted. Also, when submitting commits, please sign-off on them if possible (using `git commit -s`).
+
+# TODO
+*rewrite documentation to replace deprecated functions
