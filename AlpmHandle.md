@@ -235,22 +235,7 @@ $pkg = $handle_object->load_pkg("/path/to/pkg/pkg-1.0-1-x86_64.pkg.tar.xz");
 * Parameters: Two, dbname (String) and signature level (long)
 * Notes:
   * This function can only be used once per repository, or an `AlpmHandleException` will be thrown.
-  * This function requires a signature level, which is based on an `enum` from libalpm. In a future version, there will be constants defined so that you don't need this reference.
-```C
-/** PGP signature verification options */
-typedef enum _alpm_siglevel_t {
-    ALPM_SIG_PACKAGE = (1 << 0),
-    ALPM_SIG_PACKAGE_OPTIONAL = (1 << 1),
-    ALPM_SIG_PACKAGE_MARGINAL_OK = (1 << 2),
-    ALPM_SIG_PACKAGE_UNKNOWN_OK = (1 << 3),
-
-    ALPM_SIG_DATABASE = (1 << 10),
-    ALPM_SIG_DATABASE_OPTIONAL = (1 << 11),
-    ALPM_SIG_DATABASE_MARGINAL_OK = (1 << 12),
-    ALPM_SIG_DATABASE_UNKNOWN_OK = (1 << 13),
-
-    ALPM_SIG_USE_DEFAULT = (1 << 30)
-} alpm_siglevel_t;
+  * This function requires a signature level, which is based on an `enum` from libalpm. Check the constants page for more information.
 ```
 * Returns: AlpmDb object for database
 * Example:
