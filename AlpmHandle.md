@@ -109,70 +109,6 @@ $handle_object = new AlpmHandle("/", "/var/lib/pacman");
 $handle_object->add_noupgrade("/path/to/file/to/not/upgrade");
 ```
 
-### get_arch()
-* Parameters: None
-* Notes: Architectures like `x86_64` and `i686`.
-* Returns: Architecture set by `AlpmHandle::set_arch()` (String)
-* Example:
-```php
-$handle_object = new AlpmHandle("/", "/var/lib/pacman");
-$handle_object->set_arch("i686");
-echo $handle_object->get_arch(); /* echos the arch set (i686) */
-```
-
-### get_cachedirs()
-* Parameters: None
-* Notes: A cachedir is a directory on the system where packages downloaded are cached (like a backup).
-* Returns: A list of cachedirs set (array containing Strings)
-* Example:
-```php
-$handle_object = new AlpmHandle("/", "/var/lib/pacman");
-$handle_object->add_cachedir("/var/cache/pacman/pkg");
-$cachedirs = $handle_object->get_cachedirs();
-```
-
-### get_checkspace()
-* Parameters: None
-* Notes: Gets the value of the setting that checks the disk space before a transaction.
-* Returns: Long (0 for False and 1 for True)
-* Example:
-```php
-$handle_object = new AlpmHandle("/", "/var/lib/pacman");
-$handle_object->set_checkspace(1);
-echo $handle_object->get_checkspace(); /* echos 1 */
-```
-
-### get_dbpath()
-* Parameters: None
-* Returns: database path (String)
-* Example:
-```php
-$handle_object = new AlpmHandle("/", "/var/lib/pacman");
-echo $handle_object->get_dbpath(); /* echos "/var/lib/pacman" */
-```
-
-### get_ignoregrps()
-* Parameters: None
-* Notes: An ignore group is a group of packages that will be ignored on an upgrade. Groups include base, gnome, and plasma.
-* Returns: A list of ignoregrps set (array containing Strings)
-* Example:
-```php
-$handle_object = new AlpmHandle("/", "/var/lib/pacman");
-$handle_object->add_ignoregrp("gnome");
-$ignoregrps = $handle_object->get_ignoregrps();
-```
-
-### get_ignorepkgs()
-* Parameters: None
-* Notes: An ignore package is a package that will be ignored on an upgrade.
-* Returns: A list of ignorepkgs set (array containing Strings)
-* Example:
-```php
-$handle_object = new AlpmHandle("/", "/var/lib/pacman");
-$handle_object->add_ignorepkg("linux");
-$ignorepkgs = $handle_object->get_ignorepkgs();
-```
-
 ### get_localdb()
 * Parameters: None
 * Notes: Gets localdb from `$dbpath/local`.
@@ -182,39 +118,6 @@ $ignorepkgs = $handle_object->get_ignorepkgs();
 $handle_object = new AlpmHandle("/", "/var/lib/pacman");
 $localdb = $handle_object->get_localdb();
 echo $localdb->get_name(); /* echos "local" */
-```
-
-### get_noextracts()
-* Parameters: None
-* Notes: This is a list of files that will not be extracted from any package to the system on a package install/upgrade.
-* Returns: A list of noextracts set (array containing Strings)
-* Example:
-```php
-$handle_object = new AlpmHandle("/", "/var/lib/pacman");
-$handle_object->add_noextract("/etc/noextract");
-$noextracts = $handle_object->get_noextracts();
-```
-
-### get_noupgrades()
-* Parameters: None
-* Notes: This is a list of files that will not be upgraded on a package upgrade.
-* Returns: A list of noupgrades set (array containing Strings)
-* Example:
-```php
-$handle_object = new AlpmHandle("/", "/var/lib/pacman");
-$handle_object->add_noupgrade("/etc/php/conf.d/php-alpm.ini");
-$noupgrades = $handle_object->get_noupgrades();
-```
-
-### get_syncdbs()
-* Parameters: None
-* Returns: Array of all syncdbs registered by [AlpmHandle::register_syncdb()](#register_syncdb) (Array of AlpmDb objects).
-* Example
-```php
-$handle_object = new AlpmHandle("/", "/var/lib/pacman");
-$handle_object->register_syncdb("core", (1 << 30));
-$handle_object->register_syncdb("extra", (1 << 30));
-$dbs = $handle_object->get_syncdbs();
 ```
 
 ### init_transaction()
@@ -242,11 +145,8 @@ $pkg = $handle_object->load_pkg("/path/to/pkg/pkg-1.0-1-x86_64.pkg.tar.xz");
 $handle_object = new AlpmHandle("/", "/var/lib/pacman");
 $db = $handle_object->register_syncdb("core", (1 << 30));
 ```
-
 ### remove_cachedir()
 ### remove_ignoregrp()
 ### remove_ignorepkg()
 ### remove_noextract()
 ### remove_noupgrade()
-### set_arch()
-### set_checkspace()
