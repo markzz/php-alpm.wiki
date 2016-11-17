@@ -236,7 +236,6 @@ $pkg = $handle_object->load_pkg("/path/to/pkg/pkg-1.0-1-x86_64.pkg.tar.xz");
 * Notes:
   * This function can only be used once per repository, or an `AlpmHandleException` will be thrown.
   * This function requires a signature level, which is based on an `enum` from libalpm. Check the constants page for more information.
-```
 * Returns: AlpmDb object for database
 * Example:
 ```php
