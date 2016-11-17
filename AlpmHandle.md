@@ -1,3 +1,22 @@
+Properties in [`AlpmHandle`](https://github.com/markzz/php-alpm/wiki/Classes#alpmhandle):
+
+| Property   | Type          | Description                                 | Can Write |
+| ---------- | ------------- | ------------------------------------------- | --------- |
+| arch       | string        | Architecture set                            | Yes       |
+| cachedirs  | array(string) | Array of cachedirs                          | No        |
+| checkspace | boolean       | True to check disk space before commit      | Yes       |
+| dbpath     | string        | Path of ALPM db (set in constructor)        | No        |
+| deltaratio | double        | Download deltas if possible; a ratio value  | Yes       |
+| gpgdir     | string        | Directory where GPG files are stored        | Yes       |
+| ignoregrps | array(string) | Package groups to be ignored in transaction | No        |
+| ignorepkgs | array(string) | Packages to be ignored in transaction       | No        |
+| lockfile   | string        | Name of lock file                           | No        |
+| logfile    | string        | Name of the log file                        | Yes       |
+| noextracts | array(string) | Files to not be extracted from packages     | No        |
+| noupgrades | array(string) | Files to not be upgraded                    | No        |
+| root       | string        | Root directory (set in constructor)         | No        |
+| usesyslog  | boolean       | Use syslog instead of log file              | Yes       |
+
 Functions in [`AlpmHandle`](https://github.com/markzz/php-alpm/wiki/Classes#alpmhandle):
 * [__construct()](#__construct)
 * [add_cachedir()](#add_cachedir)
