@@ -11,7 +11,7 @@ If you need to contact me (Mark Weiman) for development or help, here are a few 
 * Twitter: [@markzz989](https://twitter.com/markzz989)
 
 # Building and Installing
-The easiest way to do so is to use the source package [here](https://github.com/markzz/php-alpm/releases/download/0.1/php-alpm-0.1-1.src.tar.gz). Just extract it and run `makepkg` on the PKGBUILD.
+The easiest way to do so is to use the source package [here](https://aur.archlinux.org/packages/php-alpm/). Just extract it and run `makepkg` on the PKGBUILD.
 
 This will only build if you have both:
 
