@@ -6,7 +6,7 @@ A little warning for those using this, in the 0.x series, there is no guarentee 
 
 # Contact
 If you need to contact me (Mark Weiman) for development or help, here are a few places you can.
-* Email: markzz@archlinux.net
+* Email: mark.weiman@markzz.com
 * Telegram: https://telegram.me/markzz
 * Twitter: [@markzz989](https://twitter.com/markzz989)
 
