@@ -116,8 +116,8 @@ echo $localdb->name; /* echos "local" */
 * Example
 ```php
 $handle_object = new AlpmHandle("/", "/var/lib/pacman");
-$handle_object->register_syncdb("core", (1 << 30));
-$handle_object->register_syncdb("extra", (1 << 30));
+$handle_object->register_syncdb("core", ALPM_SIG_USE_DEFAULT);
+$handle_object->register_syncdb("extra", ALPM_SIG_USE_DEFAULT);
 $dbs = $handle_object->get_syncdbs();
 ```
 
@@ -144,10 +144,59 @@ $pkg = $handle_object->load_pkg("/path/to/pkg/pkg-1.0-1-x86_64.pkg.tar.xz");
 * Example:
 ```php
 $handle_object = new AlpmHandle("/", "/var/lib/pacman");
-$db = $handle_object->register_syncdb("core", (1 << 30));
+$db = $handle_object->register_syncdb("core", ALPM_SIG_USE_DEFAULT);
 ```
 ### remove_cachedir()
+* Parameters: One, cachedir (String)
+* Returns: Boolean, `true` if cachedir is removed, `false` otherwise
+* Example:
+```php
+$handle_object = new AlpmHandle("/", "/var/lib/pacman");
+$handle_object->add_cachedir("/path/to/cachedir");
+$handle_object->remove_cachedir("/path/to/cachedir"); /* returns true */
+$handle_object->remove_cachedir("/bad/path"); /* return false */
+```
+
 ### remove_ignoregrp()
+* Parameters: One, ignoregrp (String)
+* Returns: Boolean, `true` if ignoregrp is removed, `false` otherwise
+* Example:
+```php
+$handle_object = new AlpmHandle("/", "/var/lib/pacman");
+$handle_object->add_ignoregrp("gnome");
+$handle_object->remove_ignoregrp("gnome"); /* returns true */
+$handle_object->remove_ignoregrp("base-devel"); /* return false */
+```
+
 ### remove_ignorepkg()
+* Parameters: One, ignorepkg (String)
+* Returns: Boolean, `true` if ignorepkg is removed, `false` otherwise
+* Example:
+```php
+$handle_object = new AlpmHandle("/", "/var/lib/pacman");
+$handle_object->add_ignorepkg("linux");
+$handle_object->remove_ignorepkg("linux"); /* returns true */
+$handle_object->remove_ignorepkg("gcc"); /* return false */
+```
+
 ### remove_noextract()
+* Parameters: One, noextract (String)
+* Returns: Boolean, `true` if noextract is removed, `false` otherwise
+* Example:
+```php
+$handle_object = new AlpmHandle("/", "/var/lib/pacman");
+$handle_object->add_noextract("/etc/pacman.conf");
+$handle_object->remove_noextract("/etc/pacman.conf"); /* returns true */
+$handle_object->remove_noextract("/etc/pacman.d/mirrorlist"); /* return false */
+```
+
 ### remove_noupgrade()
+* Parameters: One, noupgrade (String)
+* Returns: Boolean, `true` if noupgrade is removed, `false` otherwise
+* Example:
+```php
+$handle_object = new AlpmHandle("/", "/var/lib/pacman");
+$handle_object->add_noupgrade("/etc/pacman.conf");
+$handle_object->remove_noupgrade("/etc/pacman.conf"); /* returns true */
+$handle_object->remove_noupgrade("/etc/pacman.d/mirrorlist"); /* return false */
+```
