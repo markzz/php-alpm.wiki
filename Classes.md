@@ -64,38 +64,17 @@ Once you register a database, you cannot register it again otherwise `AlpmHandle
 
 ```php
 $handle_object = new AlpmHandle("/", "/var/lib/pacman");
-$db = $handle_object->register_syncdb("core", (1 << 30));
-$db = $handle_object->register_syncdb("extra", (1 << 30));
+$db = $handle_object->register_syncdb("core", ALPM_SIG_USE_DEFAULT);
+$db = $handle_object->register_syncdb("extra", ALPM_SIG_USE_DEFAULT);
 /* oh, we need [core] back */
 $db_list = $handle_object->get_syncdbs();
 foreach ($db_list as $item) {
-    if ($item->get_name() == "core") {
+    if ($item->name == "core") {
         $db = $item; /* this sets $db back to the [core] database */
         break;
     }
 }
 ```
-
-I know what you're thinking if you've actually read this far, what the heck is that `(1 << 30)` all about? libalpm expects a `alpm_siglevel_t` when registering a syncdb. libalpm defines this `enum` as:
-
-```C
-/** PGP signature verification options */
-typedef enum _alpm_siglevel_t {
-	ALPM_SIG_PACKAGE = (1 << 0),
-	ALPM_SIG_PACKAGE_OPTIONAL = (1 << 1),
-	ALPM_SIG_PACKAGE_MARGINAL_OK = (1 << 2),
-	ALPM_SIG_PACKAGE_UNKNOWN_OK = (1 << 3),
-
-	ALPM_SIG_DATABASE = (1 << 10),
-	ALPM_SIG_DATABASE_OPTIONAL = (1 << 11),
-	ALPM_SIG_DATABASE_MARGINAL_OK = (1 << 12),
-	ALPM_SIG_DATABASE_UNKNOWN_OK = (1 << 13),
-
-	ALPM_SIG_USE_DEFAULT = (1 << 30)
-} alpm_siglevel_t;
-```
-
-So you pass one of these values depending on the signature level you desire.
 
 
 ~~[More Information on AlpmDb](#)~~
