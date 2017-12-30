@@ -76,8 +76,7 @@ foreach ($db_list as $item) {
 }
 ```
 
-
-~~[More Information on AlpmDb](#)~~
+[More Information on AlpmDb](https://github.com/markzz/php-alpm/wiki/AlpmDb)
 
 ## AlpmPkg
 
@@ -85,10 +84,10 @@ This class represents a package. Some functions from `AlpmPkg` are dependent on 
 
 There are many ways to create an `AlpmPkg` object, the main two are `AlpmHandle::load_pkg()` and `AlpmDb::get_pkg()` and are covered more on the `AlpmPkg` specific page.
 
-~~[More Information on AlpmPkg](#)~~
+[More Information on AlpmPkg](https://github.com/markzz/php-alpm/wiki/AlpmPkg)
 
 ## AlpmTransaction
 
 This class is to perform transactions (package installing, removing, etc). You must have permission to perform changes to the disk or `AlpmTransactionException` is thrown.
 
-~~[More Information on AlpmTransaction](#)~~
+[More Information on AlpmTransaction](https://github.com/markzz/php-alpm/wiki/AlpmTransaction)
