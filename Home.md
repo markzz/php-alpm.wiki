@@ -4,18 +4,12 @@ This wiki is to keep together complete (hopefully) documentation on how to use t
 
 A little warning for those using this, in the 0.x series, there is no guarentee of backwards compatibility. Once it hits 1.x, this will be considered. For now, upgrade at your own risk.
 
-# Contact
-If you need to contact me (Mark Weiman) for development or help, here are a few places you can.
-* Email: mark.weiman@markzz.com
-* Telegram: https://telegram.me/markzz
-* Twitter: [@markzz989](https://twitter.com/markzz989)
-
 # Building and Installing
 The easiest way to do so is to use the source package [here](https://aur.archlinux.org/packages/php-alpm/). Just clone it and run `makepkg` on the PKGBUILD.
 
 This will only build if you have both:
 
-1. php `>=7.0`
+1. php `>=5.3` (5.4+ is tested)
 2. libalpm `>=10.0` (from pacman `>=5.0`)
 
 If you want to build from git (using Arch Linux):
