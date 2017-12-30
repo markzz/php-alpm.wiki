@@ -89,4 +89,6 @@ There are many ways to create an `AlpmPkg` object, the main two are `AlpmHandle:
 
 ## AlpmTransaction
 
-UNIMPLEMENTED
+This class is to perform transactions (package installing, removing, etc). You must have permission to perform changes to the disk or `AlpmTransactionException` is thrown.
+
+~~[More Information on AlpmTransaction](#)~~
