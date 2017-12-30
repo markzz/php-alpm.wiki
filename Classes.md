@@ -57,7 +57,7 @@ If you then want to use one of these databases, just run `AlpmHandle::register_s
 
 ```php
 $handle_object = new AlpmHandle("/", "/var/lib/pacman");
-$db_object = $handle_object->register_syncdb("core", (1 << 30));
+$db_object = $handle_object->register_syncdb("core", ALPM_SIG_USE_DEFAULT);
 ```
 
 Once you register a database, you cannot register it again otherwise `AlpmHandle::register_syncdb()` will throw an `AlpmHandleException`. If you lose a database object (if you overwrite it or delete it), you have to use `AlpmHandle::get_syncdbs()` which returns an array of `AlpmDb` objects.
