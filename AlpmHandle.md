@@ -107,7 +107,7 @@ $handle_object->add_noupgrade("/path/to/file/to/not/upgrade");
 ```php
 $handle_object = new AlpmHandle("/", "/var/lib/pacman");
 $localdb = $handle_object->get_localdb();
-echo $localdb->get_name(); /* echos "local" */
+echo $localdb->name; /* echos "local" */
 ```
 
 ### get_syncdbs()
