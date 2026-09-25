@@ -181,7 +181,11 @@ $ ls /var/lib/pacman/sync | grep '\.db$' | cut -d. -f1
 public function load_pkg(string $filename, bool $checksig = false): ?AlpmPkg
 ```
 Loads a package straight from a `.pkg.tar.*` file (not from a database).
-Throws `AlpmHandleException` if the file can't be loaded.
+Throws `AlpmHandleException` if the file can't be loaded. Signature
+checking currently always runs with `ALPM_SIG_PACKAGE_OPTIONAL`
+internally — **the `$checksig` parameter isn't actually consumed by the
+implementation**, so pass only the filename; calling this with a second
+argument fails parameter parsing.
 ```php
 $pkg = $handle->load_pkg("/path/to/pkg-1.0-1-x86_64.pkg.tar.zst");
 ```
