@@ -1,30 +1,63 @@
 Welcome to the php-alpm wiki!
 
-This wiki is to keep together complete (hopefully) documentation on how to use this php extension. This extension allows you to examine a pacman package within PHP and will allow complete package management from PHP in the future.
+This extension lets you drive Arch Linux's `libalpm` (the library behind
+`pacman`) from PHP: read pacman databases, inspect packages, and (carefully)
+run install/remove/upgrade transactions.
 
-A little warning for those using this, in the 0.x series, there is no guarentee of backwards compatibility. Once it hits 1.x, this will be considered. For now, upgrade at your own risk.
+**php-alpm is still 0.x.** There is no backwards-compatibility guarantee
+until 1.0. `AlpmTransaction` in particular is the least battle-tested part
+of the extension — if you only need to read information out of a pacman
+database (`AlpmHandle`, `AlpmDb`, `AlpmPkg`), you should hit very few
+problems.
 
-# Building and Installing
-The easiest way to do so is to use the source package [here](https://aur.archlinux.org/packages/php-alpm/). Just clone it and run `makepkg` on the PKGBUILD.
+## Requirements
 
-This will only build if you have both:
+1. PHP >= 8.2
+2. libalpm >= 16.0 (pacman >= 7.1)
 
-1. php `>=5.3` (5.4+ is tested)
-2. libalpm `>=10.0` (from pacman `>=5.0`)
+## Building and installing
 
-If you want to build from git (using Arch Linux):
-
-```
+Get the code:
+```sh
 $ git clone https://github.com/markzz/php-alpm.git
 $ cd php-alpm
+```
+
+If you're not on Arch Linux, you'll need to build and install pacman
+(which provides libalpm) first. `install_pacman.sh` in the repo root is
+what CI uses to do this on Ubuntu and is the best up-to-date reference for
+build dependencies; run it with a pacman git ref to build:
+```sh
+$ ./install_pacman.sh v7.1.0
+```
+
+Then build the extension the normal PHP extension way:
+```sh
 $ phpize
-$ ./configure --with-php-config=/usr/bin/php-config --enable-alpm
+$ ./configure --enable-alpm
 $ make
 # make install
 ```
 
-# Contributing
-If you wish to contribute, just be sure to read the `CONTRIBUTING.md` file for guides to how the code should be formatted. Also, when submitting commits, please sign-off on them if possible (using `git commit -s`).
+This gets you `alpm.so` in your PHP modules folder. Add
+`extension=alpm.so` to your `php.ini` to enable it.
 
-# TODO
-*rewrite documentation to replace deprecated functions
+## Where to start
+
+* [Classes](Classes) — overview of every class the extension provides
+* [Functions](Functions) — the handful of top-level functions
+* [Constants](Constants) — `ALPM_*` constants used for siglevels, flags, etc.
+
+If you're new to this, start with [AlpmHandle](AlpmHandle) — it's the
+object you create first and the one everything else hangs off of.
+
+## Contributing
+
+Read `CONTRIBUTING.md` in the repo for the C coding style before sending
+patches. Sign off your commits (`git commit -s`) if you can. Fork on
+GitHub and open a pull request, or send git-formatted patches to
+`mark.king@markzz.com` — whichever's easier for you.
+
+Stub definitions for IDE autocompletion live in `stubs/alpm.php` in the
+repo and are kept in sync with the extension on every release; they're a
+good quick-reference alongside this wiki.

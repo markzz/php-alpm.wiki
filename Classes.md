@@ -1,93 +1,99 @@
-This extension allows use of three types from libalpm directly. They are `alpm_handle_t`, `alpm_db_t`, and `alpm_pkg_t`. These three are used in the four classes of `AlpmHandle`, `AlpmDb`, `AlpmPkg`, and `AlpmTransaction`. Each class handles one of the types from libalpm.
+# Classes
 
-| php-alpm Class    | libalpm Type Used |
-|:-----------------:|:-----------------:|
-| `AlpmHandle`      | `alpm_handle_t`   |
-| `AlpmDb`          | `alpm_db_t`       |
-| `AlpmPkg`         | `alpm_pkg_t`      |
-| `AlpmTransaction` | `alpm_handle_t`   |
+php-alpm wraps libalpm's C structs in PHP objects. There is no way to
+construct most of these directly with `new` — you get them back from
+methods on other objects (usually starting from `AlpmHandle`).
+
+| Class                                     | Wraps (libalpm)      | You get one from |
+|--------------------------------------------|-----------------------|-------------------|
+| [AlpmHandle](AlpmHandle)                  | `alpm_handle_t`       | `new AlpmHandle()` |
+| [AlpmDb](AlpmDb)                          | `alpm_db_t`           | `AlpmHandle::get_localdb()`, `::register_syncdb()`, `::get_syncdbs()` |
+| [AlpmPkg](AlpmPkg)                        | `alpm_pkg_t`          | `AlpmHandle::load_pkg()`, `AlpmDb::get_pkg()`, `AlpmDb::search()`, etc. |
+| [AlpmTransaction](AlpmTransaction)        | `alpm_handle_t` (transaction state) | `AlpmHandle::init_transaction()` |
+| [AlpmDepend](AlpmDepend)                  | `alpm_depend_t`       | `AlpmPkg::$depends`, `::$optdepends`, `::$provides`, `::$conflicts`, `::$replaces`, `AlpmHandle::$assumeinstalled` |
+| [AlpmFile](AlpmFile)                      | `alpm_file_t`         | `AlpmPkg::$files` |
+| [AlpmBackup](AlpmBackup)                  | `alpm_backup_t`       | `AlpmPkg::$backup` |
+| [AlpmGroup](AlpmGroup)                    | `alpm_group_t`        | `AlpmDb::$grpcache`, `::read_grp()` |
+| [AlpmConflict](AlpmConflict)              | `alpm_conflict_t`     | `AlpmTransaction::prepare()` error data |
+| [AlpmDepMissing](AlpmDepMissing)          | `alpm_depmissing_t`   | `AlpmTransaction::prepare()` error data |
+| [AlpmFileConflict](AlpmFileConflict)      | `alpm_fileconflict_t` | `AlpmTransaction::commit()` error data |
+
+Each of `AlpmHandle`, `AlpmDb`, `AlpmPkg`, and `AlpmTransaction` has its own
+exception class thrown on failure: `AlpmHandleException`,
+`AlpmDbException`, `AlpmPkgException`, `AlpmTransactionException`. All four
+extend the built-in `Exception`. Where the failure came from a libalpm
+call, `getMessage()` is `alpm_strerror()`'s text and `getCode()` is the
+underlying `alpm_errno_t` value; where it's a php-alpm-level check (e.g. a
+required internal pointer is missing), the message is a short fixed
+string and the code is `0`.
 
 ## AlpmHandle
 
-This is the core of php-alpm, this class is where you start from. When you want to start using alpm, you create a new `AlpmHandle` object.
+This is the core of php-alpm — the object you start from.
 
 ```php
-$handle_object = new AlpmHandle("/", "/var/lib/pacman");
+$handle = new AlpmHandle("/", "/var/lib/pacman");
 ```
 
-In the constructor, it takes either two or zero parameters. The two parameters that are passed are the root directory of the pacman installation and the second is the database directory. On a default Arch Linux installation, this is `/` and `/var/lib/pacman` respectively. If you pass zero parameters, it assumes those two values.
+The constructor takes the root directory of the pacman installation and
+the pacman database directory. On a default Arch Linux install these are
+`/` and `/var/lib/pacman`.
 
-```php
-/* these two statements do the same thing */
-$handle_object = new AlpmHandle("/", "/var/lib/pacman");
-$handle_object = new AlpmHandle();
-```
-
-[More Information on AlpmHandle](https://github.com/markzz/php-alpm/wiki/AlpmHandle)
+[More information on AlpmHandle](AlpmHandle)
 
 ## AlpmDb
 
-When the three functions `AlpmHandle::get_localdb()`, `AlpmHandle::register_syncdb()`, or `AlpmHandle::get_syncdbs()` are called, one or more `AlpmDb` objects may be created. This class manages the databases that libalpm uses to organize packages like `[core]`, `[extra]`, `[community]`, and `[local]`.
+`AlpmHandle::get_localdb()`, `::register_syncdb()`, and `::get_syncdbs()`
+all hand back `AlpmDb` objects. This class manages one pacman database —
+`local`, or a sync database like `core` or `extra`.
 
-If you want information on installed packages on the system, you would use `AlpmHandle::get_localdb()` to get an `AlpmDb` object that manages it. There are some functions in `AlpmDb` that can only be used on local databases.
-
+Installed-package information comes from the local database:
 ```php
-$handle_object = new AlpmHandle("/", "/var/lib/pacman");
-$localdb = $handle_object->get_localdb();
+$localdb = $handle->get_localdb();
 ```
 
-Other functions are only available with databases that are "sync" databases. These databases include `[core]` and `[extra]`. To get a list of databases that are available from your shell, run the following shell command:
-
+Sync databases have to be registered by name before you can use them. To
+see what's available on your system:
 ```sh
-$ ls /var/lib/pacman/sync | grep .db$ | awk -F\. '{ print $1 }'
+$ ls /var/lib/pacman/sync | grep '\.db$' | cut -d. -f1
 ```
-
-Example output: 
-
-```
-alucryd-multilib
-community
-core
-extra
-markzz
-multilib
-xyne-x86_64
-```
-If you then want to use one of these databases, just run `AlpmHandle::register_syncdb()`.
-
 ```php
-$handle_object = new AlpmHandle("/", "/var/lib/pacman");
-$db_object = $handle_object->register_syncdb("core", ALPM_SIG_USE_DEFAULT);
+$core = $handle->register_syncdb("core", ALPM_SIG_USE_DEFAULT);
 ```
 
-Once you register a database, you cannot register it again otherwise `AlpmHandle::register_syncdb()` will throw an `AlpmHandleException`. If you lose a database object (if you overwrite it or delete it), you have to use `AlpmHandle::get_syncdbs()` which returns an array of `AlpmDb` objects.
+A given sync database name can only be registered once per handle —
+calling `register_syncdb()` again with the same name returns `null`
+rather than throwing. If you've lost your reference to a registered
+`AlpmDb` object, get it back via `AlpmHandle::get_syncdbs()`.
 
-```php
-$handle_object = new AlpmHandle("/", "/var/lib/pacman");
-$db = $handle_object->register_syncdb("core", ALPM_SIG_USE_DEFAULT);
-$db = $handle_object->register_syncdb("extra", ALPM_SIG_USE_DEFAULT);
-/* oh, we need [core] back */
-$db_list = $handle_object->get_syncdbs();
-foreach ($db_list as $item) {
-    if ($item->name == "core") {
-        $db = $item; /* this sets $db back to the [core] database */
-        break;
-    }
-}
-```
-
-[More Information on AlpmDb](https://github.com/markzz/php-alpm/wiki/AlpmDb)
+[More information on AlpmDb](AlpmDb)
 
 ## AlpmPkg
 
-This class represents a package. Some functions from `AlpmPkg` are dependent on how the package is loaded. Some require you to have created the object from `[local]` and others don't.
+Represents a single package, whether it's installed, sitting in a sync
+database, or loaded straight from a `.pkg.tar.zst` file. Some properties
+only make sense for packages that came from a particular source (e.g.
+`$db` is `null` for a package loaded with `AlpmHandle::load_pkg()`).
 
-There are many ways to create an `AlpmPkg` object, the main two are `AlpmHandle::load_pkg()` and `AlpmDb::get_pkg()` and are covered more on the `AlpmPkg` specific page.
+The main ways to get one: `AlpmHandle::load_pkg()`, `AlpmDb::get_pkg()`,
+`AlpmDb::search()`, or by iterating `AlpmDb::$pkgcache`.
 
-[More Information on AlpmPkg](https://github.com/markzz/php-alpm/wiki/AlpmPkg)
+[More information on AlpmPkg](AlpmPkg)
 
 ## AlpmTransaction
 
-This class is to perform transactions (package installing, removing, etc). You must have permission to perform changes to the disk or `AlpmTransactionException` is thrown.
+Represents an install/remove/upgrade transaction. You need permission to
+write to the target root and database, or you'll hit an exception during
+`prepare()`/`commit()`.
 
-[More Information on AlpmTransaction](https://github.com/markzz/php-alpm/wiki/AlpmTransaction)
+[More information on AlpmTransaction](AlpmTransaction)
+
+## Supporting value classes
+
+`AlpmDepend`, `AlpmFile`, `AlpmBackup`, and `AlpmGroup` are small
+read-only value objects returned as properties of `AlpmPkg` and `AlpmDb` —
+see their individual pages for details.
+
+`AlpmConflict`, `AlpmDepMissing`, and `AlpmFileConflict` only show up as
+error detail from `AlpmTransaction::prepare()` and `::commit()` — see
+[AlpmTransaction](AlpmTransaction) for how they fit together.
